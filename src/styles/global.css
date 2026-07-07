@@ -1,0 +1,103 @@
+@import "@fontsource-variable/rethink-sans";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Rethink Sans Variable', system-ui, sans-serif;
+  --breakpoint-xs: 480px;
+
+  --color-bg: #ECE9E2;
+  --color-ink: #211E18;
+  --color-prose: #45413A;
+  --color-muted: #726B60;
+  --color-faint: #9C9488;
+  --color-border: #D6D0C5;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* quiet underline for inline links */
+.link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-border);
+  transition: text-decoration-color 0.15s ease;
+}
+.link:hover { text-decoration-color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---- blog prose: built for reading ---- */
+.prose {
+  color: var(--color-prose);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 62ch;
+}
+
+.prose p { margin: 1.2em 0; }
+.prose p:first-child { margin-top: 0; }
+
+.prose h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 2em 0 0.6em;
+}
+
+.prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 1.6em 0 0.5em;
+}
+
+.prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-border);
+  transition: text-decoration-color 0.15s ease;
+}
+.prose a:hover { text-decoration-color: var(--color-ink); }
+
+.prose ul, .prose ol { padding-left: 1.4em; margin: 1em 0; }
+.prose li { margin: 0.3em 0; }
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+
+.prose blockquote {
+  border-left: 2px solid var(--color-border);
+  padding-left: 1.2em;
+  margin: 1.4em 0;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.prose code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+  background: rgba(33, 30, 24, 0.05);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  background: rgba(33, 30, 24, 0.05);
+  padding: 1em 1.2em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1.4em 0;
+}
+.prose pre code { background: none; padding: 0; font-size: 0.85em; }
+
+.prose hr { border: none; border-top: 1px solid var(--color-border); margin: 2em 0; }
+.prose strong { color: var(--color-ink); font-weight: 600; }

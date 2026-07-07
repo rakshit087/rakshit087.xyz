@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<SiteLayout title={`${post.data.title} — Rakshit Arora`} description={post.data.description}>
+  <article>
+    <a href="/blog/" class="text-sm text-muted no-underline transition-colors duration-150 hover:text-ink">← Writing</a>
+
+    <header class="mt-10 mb-10">
+      <h1 class="text-xl font-semibold leading-snug text-ink">{post.data.title}</h1>
+      <p class="mt-2 text-xs text-faint">{fmt}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>
