@@ -13,6 +13,18 @@
   --color-border: #D6D0C5;
 }
 
+html {
+  font-size: 100%;
+}
+
+@media (min-width: 1024px) {
+  html { font-size: 112.5%; } /* 18px base */
+}
+
+@media (min-width: 1440px) {
+  html { font-size: 118.75%; } /* 19px base */
+}
+
 a:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
