@@ -46,11 +46,11 @@ html[data-theme="ink"] body::before { mix-blend-mode: screen; opacity: 0.05; fil
 .theme-toggle {
   display: inline-flex; align-items: center; gap: 0.4rem;
   color: var(--color-muted); background: none; border: 0; padding: 0; cursor: pointer;
-  font: inherit; line-height: inherit; transition: color 0.15s ease;
+  font: inherit; line-height: inherit; height: 1lh; vertical-align: top; transition: color 0.15s ease;
 }
 .theme-toggle:hover { color: var(--color-ink); }
 .theme-toggle .dot {
-  width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  width: 0.72em; height: 0.72em; border-radius: 50%;
   border: 1px solid currentColor;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
