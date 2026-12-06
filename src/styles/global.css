@@ -50,7 +50,7 @@ html[data-theme="ink"] body::before { mix-blend-mode: screen; opacity: 0.05; fil
 }
 .theme-toggle:hover { color: var(--color-ink); }
 .theme-toggle .dot {
-  width: 0.72em; height: 0.72em; border-radius: 50%;
+  width: 0.9em; height: 0.9em; border-radius: 50%;
   border: 1px solid currentColor;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
