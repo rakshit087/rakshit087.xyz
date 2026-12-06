@@ -50,7 +50,7 @@ const navLinks = [
           ))}
           <li>
             <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between ink and paper">
-              <span class="dot" aria-hidden="true"></span><span id="theme-label">Ink</span>
+              <span class="dot" aria-hidden="true"></span>
             </button>
           </li>
         </ul>
@@ -67,13 +67,9 @@ const navLinks = [
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const label = document.getElementById('theme-label');
-        const show = () => { label.textContent = root.dataset.theme === 'ink' ? 'Paper' : 'Ink'; };
-        show();
         document.getElementById('theme-toggle').addEventListener('click', () => {
           root.dataset.theme = root.dataset.theme === 'ink' ? 'paper' : 'ink';
           localStorage.setItem('theme', root.dataset.theme);
-          show();
         });
       })();
     </script>

@@ -5,22 +5,22 @@
   --font-sans: 'Rethink Sans Variable', system-ui, sans-serif;
   --breakpoint-xs: 480px;
 
-  --color-bg: #ECE9E2;
-  --color-ink: #211E18;
-  --color-prose: #45413A;
-  --color-muted: #726B60;
-  --color-faint: #9C9488;
-  --color-border: #D6D0C5;
+  --color-bg: #D9D7D2;
+  --color-ink: #293B3C;
+  --color-prose: #556261;
+  --color-muted: #818987;
+  --color-faint: #9BA09E;
+  --color-border: #BFC0BC;
 }
 
 /* ---- ink and paper: two looks instead of light and dark ---- */
 html[data-theme="ink"] {
-  --color-bg: #1E201D;
-  --color-ink: #ECE9E2;
-  --color-prose: #C9C4B9;
-  --color-muted: #A39C90;
-  --color-faint: #7F796F;
-  --color-border: #3A3C37;
+  --color-bg: #1D2829;
+  --color-ink: #D9D7D2;
+  --color-prose: #AFB1AD;
+  --color-muted: #848886;
+  --color-faint: #686E6D;
+  --color-border: #394242;
   color-scheme: dark;
 }
 
@@ -50,7 +50,7 @@ html[data-theme="ink"] body::before { mix-blend-mode: screen; opacity: 0.05; fil
 }
 .theme-toggle:hover { color: var(--color-ink); }
 .theme-toggle .dot {
-  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  width: 0.8rem; height: 0.8rem; border-radius: 50%;
   border: 1px solid currentColor;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
