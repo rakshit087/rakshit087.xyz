@@ -57,32 +57,23 @@ const jobs = [
     ],
     stack: 'Angular, Python, .NET, PowerShell, MS SQL, Grafana, Splunk',
   },
-  {
-    range: "Jan '23 — Jun '23",
-    role: 'Frontend Intern',
-    company: 'Truffles.one',
-    bullets: [
-      'Worked as the core frontend developer for the Truffles platform, covering international banking and NFT invoicing flows.',
-      'Built responsive UI and integrated wallet connections, smart contract interactions, forms, and app state.',
-    ],
-    stack: 'Next.js, React Query, Tailwind CSS, Daisy UI, Ethers.js, Rainbow Wallet, React Hook Form, Zustand, Zod',
-  },
 ];
 
 const projects = [
+  {
+    title: 'Cove',
+    icon: '/projects/cove.png',
+    href: 'https://rakshit087.github.io/cove/',
+    description:
+      'A small Mac app for Colima, so you can see your containers, read logs and start or stop your VMs without opening a terminal. Free and open source, and it updates itself.',
+    stack: 'Swift, SwiftUI, AppKit, Sparkle',
+  },
   {
     title: 'Purani Kitabe',
     href: 'https://puranikitabe.in',
     description:
       'A web app to search for cheap and authentic preloved books across various bookstores in India, built for the love of books. Also available as a Chrome extension, with the code open-sourced on GitHub.',
     stack: 'Next.js, Redis, React Query, Tailwind',
-  },
-  {
-    title: 'Cove',
-    href: 'https://rakshit087.github.io/cove/',
-    description:
-      'A small Mac app for Colima, so you can see your containers, read logs and start or stop your VMs without opening a terminal. Free and open source, and it updates itself.',
-    stack: 'Swift, SwiftUI, AppKit, Sparkle',
   },
 ];
 
@@ -179,11 +170,16 @@ const achievements = [
     <div class="mt-8 space-y-10">
       {projects.map((project) => (
         <div>
-          {project.href ? (
-            <a href={project.href} target="_blank" rel="noopener" class="link text-base font-medium">{project.title}</a>
-          ) : (
-            <h3 class="text-base font-medium text-ink">{project.title}</h3>
-          )}
+          <div class="flex items-center gap-2.5">
+            {project.icon && (
+              <img src={project.icon} alt="" width="24" height="24" class="size-6 rounded-[6px]" loading="lazy" />
+            )}
+            {project.href ? (
+              <a href={project.href} target="_blank" rel="noopener" class="link text-base font-medium">{project.title}</a>
+            ) : (
+              <h3 class="text-base font-medium text-ink">{project.title}</h3>
+            )}
+          </div>
           <p class="mt-2 text-base leading-[1.75] text-prose">{project.description}</p>
           <p class="mt-3 text-sm leading-[1.7] text-faint">{project.stack}</p>
         </div>
